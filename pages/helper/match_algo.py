@@ -108,7 +108,7 @@ def match(distance_threshold=3):
             print(f"Distance for case {pub_label}: {closest_distance}")
 
             # Check if distance meets threshold criteria
-            if closest_distance >= distance_threshold:  # Lower distance = better match
+            if closest_distance <= distance_threshold:  # Lower distance = better match
                 # Get the index of the predicted registered case
                 predicted_idx = knn.predict([face_encoding])[0]
                 # Get the original UUID of the registered case

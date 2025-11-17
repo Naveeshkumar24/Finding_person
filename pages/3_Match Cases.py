@@ -54,8 +54,10 @@ elif st.session_state["login_status"]:
     if refresh_bt:
         with st.spinner("Fetching Data and Training Model..."):
             result = train_model.train(user)
+            st.write("Training result:", result) 
 
             matched_ids = match_algo.match()
+            st.write("Matched IDs:", matched_ids)
 
             if matched_ids["status"]:
                 if not matched_ids["result"]:
